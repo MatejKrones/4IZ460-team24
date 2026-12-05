@@ -78,6 +78,26 @@ python scripts/task4_sdkl_martin.py
   `Cancelled == 0 & Diverted == 0` (522 269 řádků, podíl `ArrDel15 = 1` je 18,8 %).
 - **Výstupy nejsou v gitu** – vygenerují se spuštěním skriptů.
 
+## Poznámka k datovým sadám
+
+Matějovy a Martinovy skripty pracují každý s jinou verzí téhož datasetu:
+
+| | Soubor | Obsah |
+|---|---|---|
+| Matěj | `flight_delays_2025_01.csv.gz` | originální data BTS, 539 747 řádků, 40 sloupců s původními hodnotami |
+| Martin | `flights_4ft.csv.gz` | diskretizovaná verze z Bloku 1, 522 269 řádků, 15 kategoriálních sloupců |
+
+Vzniklo to nedorozuměním v komunikaci v týmu, ne záměrem. **Na výsledky analýz to nemá vliv**:
+
+- Diskretizovaný soubor je odvozen z originálu a obsahuje přesně platné lety (`Cancelled == 0 & Diverted == 0`)
+  ve stejném pořadí. Ověřeno shodou řádek po řádku u `Airline`, `ArrDel15`, `DayOfWeek`, části měsíce
+  a pásma vzdálenosti; podíl `ArrDel15 = Yes` je v obou 18,79 %.
+- Martinovy metody (SDCF, Action rules, KL, SDKL) pracují s počty v kategoriích, takže je diskretizace neovlivňuje.
+  Matějovy modely potřebují původní hodnoty (přesné časy, vzdálenost, statistiky letišť).
+- Úlohy 1, 2 a 4 Matěje používají po filtru stejné lety jako Martin. Úloha 3 navíc počítá míru zrušení
+  a přesměrování z původních dat.
+- Čísla z obou částí je ale lepší nesrovnávat přímo: diskretizace ztrácí přesné hodnoty.
+
 ## Blok 2 a AI
 
 Blok 2 je zpracován s pomocí AI (Claude Code ve VS Code); skripty vznikaly postupně, jeden po druhém,

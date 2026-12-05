@@ -29,7 +29,7 @@ summary = (
         Flights=("ID", "count"),
         Delayed=("ArrDel15", lambda x: (x == "Yes").sum())
     )
-
+    .reset_index()
 )
 
 summary["DelayRate"] = (
