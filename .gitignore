@@ -227,3 +227,6 @@ flight_delays_2025_01.csv
 
 # Generated script outputs
 outputs/
+
+# Discretized dataset from Block 1 (uncompressed; use flights_4ft.csv.gz)
+flights_4ft*.csv

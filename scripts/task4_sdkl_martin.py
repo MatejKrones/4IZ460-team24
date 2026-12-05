@@ -12,7 +12,7 @@ from scipy.stats import chi2_contingency
 
 
 # 2. LOAD DATA
-df = pd.read_csv("flights_4ft (1).csv")
+df = pd.read_csv("flights_4ft.csv.gz")
 
 print("Dataset shape:", df.shape)
 
